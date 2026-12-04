@@ -78,6 +78,10 @@ public class BalwanyPlugin extends JavaPlugin implements Listener {
             sm.setAI(ai);
             sm.setDerp(false);
         });
+        if (!s.isValid()) {
+            getLogger().warning("Balwan #" + id + " nie pojawil sie - spawn zablokowany przez inny plugin lub ustawienia.");
+            return;
+        }
         alive.put(id, s.getUniqueId());
     }
 
@@ -118,7 +122,12 @@ public class BalwanyPlugin extends JavaPlugin implements Listener {
     public void onDamage(EntityDamageEvent e) {
         if (e.getEntity() instanceof Snowman
                 && e.getEntity().getPersistentDataContainer().has(key, PersistentDataType.STRING)
-                && e.getCause() == EntityDamageEvent.DamageCause.MELTING) {
+                && (e.getCause() == EntityDamageEvent.DamageCause.MELTING
+                || e.getCause() == EntityDamageEvent.DamageCause.FIRE_TICK
+                || e.getCause() == EntityDamageEvent.DamageCause.FIRE
+                || e.getCause() == EntityDamageEvent.DamageCause.DROWNING
+                || e.getCause() == EntityDamageEvent.DamageCause.SUFFOCATION
+                || e.getCause() == EntityDamageEvent.DamageCause.LAVA)) {
             e.setCancelled(true);
         }
     }
@@ -155,6 +164,15 @@ public class BalwanyPlugin extends JavaPlugin implements Listener {
                 saveConfig();
                 ensureSpawned(id);
                 p.sendMessage(ChatColor.GREEN + "Dodano bałwana #" + id + " - będzie się tu odradzał.");
+                Bukkit.getScheduler().runTaskLater(this, () -> {
+                    UUID u = alive.get(id);
+                    Entity ent = u == null ? null : Bukkit.getEntity(u);
+                    if (ent == null || !ent.isValid()) {
+                        p.sendMessage(ChatColor.RED + "Bałwan się nie pojawił - spawn jest zablokowany w tym miejscu (inny plugin lub ustawienia) albo zginął. Sprawdź konsolę.");
+                    } else {
+                        p.sendMessage(ChatColor.GREEN + "Bałwan stoi i żyje.");
+                    }
+                }, 20L);
             }
             case "usunbalwana" -> {
                 String nearest = null;
