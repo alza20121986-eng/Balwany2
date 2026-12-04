@@ -1,7 +1,7 @@
 name: Balwany
 version: 1.0
 main: pl.balwany.BalwanyPlugin
-api-version: "1.20"
+api-version: "1.18"
 description: Bałwany z dropem, które odradzają się w tym samym miejscu.
 commands:
   ustawdrop:
