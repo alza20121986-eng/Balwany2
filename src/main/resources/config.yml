@@ -1,0 +1,11 @@
+# Czas odradzania bałwana po zabiciu (w sekundach)
+czas-odradzania: 10
+
+# Czy bałwany mają się ruszać i atakować moby (true), czy stać w miejscu (false)
+ai: false
+
+# Czy bałwan ma dodatkowo upuszczać zwykłe śnieżki
+drop-sniezki: false
+
+nastepne-id: 1
+punkty: {}

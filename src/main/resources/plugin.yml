@@ -1,0 +1,22 @@
+name: Balwany
+version: 1.0
+main: pl.balwany.BalwanyPlugin
+api-version: "1.20"
+description: Bałwany z dropem, które odradzają się w tym samym miejscu.
+commands:
+  ustawdrop:
+    description: Ustawia drop bałwanów na przedmiot z ręki.
+    usage: /ustawdrop
+    permission: balwany.admin
+  dodajbalwana:
+    description: Stawia bałwana, który będzie się odradzał w tym miejscu.
+    usage: /dodajbalwana
+    permission: balwany.admin
+  usunbalwana:
+    description: Usuwa najbliższego bałwana i jego punkt odrodzenia.
+    usage: /usunbalwana
+    permission: balwany.admin
+permissions:
+  balwany.admin:
+    description: Zarządzanie bałwanami.
+    default: op
